@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <div class="container pt-5">
+        <h1 class="text-center">Employee Details</h1>
+        <div class="card mx-auto" style="width: 24rem;">
+            <img src="{{ employee.photo.url }}" class="card-img-top" alt="{{ employee.first_name }} Photo">
+            <div class="card-body">
+                <h5 class="card-title">Name: {{ employee.first_name }} {{ employee.last_name }}</h5>
+                <p class="card-text m-0">Designation: {{ employee.designation }}</p>
+                <p class="card-text m-0">Phone Number: {{ employee.phone_number }}</p>
+                <p class="card-text m-0">Email: {{ employee.email_address }}</p>
+            </div>
+            <a type="button" class="btn btn-primary" href="{% url 'home' %}">Back to home</a>
+        </div>
+    </div>    
+{% endblock %}

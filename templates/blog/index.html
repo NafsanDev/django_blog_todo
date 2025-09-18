@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Blog{% endblock %}
+
+{% block content %}
+    <div class="container pt-5">
+        <h1>Blog list</h1>
+        <div class="d-flex flex-row justify-content-between">
+            {% for post in posts %}
+            <div class="card" style="width: 40rem;">
+                <img class="card-img-top" src="{{ post.feature_image.url }}" alt="{{ blog.title }}">
+                <div class="card-body">
+                    <h2 class="card-title">{{ post.title }}</h2>
+                    <p class="text-sm"><strong>Author:</strong> Noor, <strong>Published:</strong> {{ post.created_at|date:"F j, Y" }}, <strong>Comment{{ post.comment_count|pluralize }}: </strong>{{ post.comment_count }}</p>
+                    <p class="card-text">{{ post.body|truncatewords:42 }}</p>
+                    <a href="{% url 'blogdetail' post.id %}" class="btn btn-primary">Read more</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

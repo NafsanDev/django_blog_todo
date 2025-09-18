@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container pt-5">
+    <h1>{{ post.title}}</h1>
+    <p class="text-sm"><strong>Author:</strong> Noor, <strong>Category: </strong>{{ category.name}} <strong>Published:</strong> {{ post.created_at|date:"F j, Y" }}, <strong>Comment{{ post.comments.count|pluralize }}:</strong> {{ post.comments.count }}</p>
+    <img class="m-2" src="{{ post.feature_image.url }}" alt="{{ post.title }}">
+    <div>{{ post.body | linebreaks }}</div>
+
+    <h3>Commented by:</h3>    
+    {% for comment in comments %}
+    <p><strong>{{ comment.author}}</strong> on {{ comment.created_on}}</p>
+    <p>{{ comment.body | linebreaks }}</p>
+    {% endfor %}
+
+    <h3>Leave a comment:</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div>
+            {{ form.author }}
+        </div>
+        <div>
+            {{ form.body }}
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+    <a href="{% url 'bloglist' %}" class="btn btn-primary mt-5">Return to blog</a>
+</div>
+{% endblock %}

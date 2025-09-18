@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container pt-5">
+    <h1>Employee list</h1>
+    <table class="table table-striped">
+    <thead>
+        <tr>
+        <th scope="col">#</th>
+        <th scope="col">Name</th>
+        <th scope="col">Designation</th>
+        <th scope="col">Phone Number</th>
+        <th scope="col">View</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        {% for employee in employees %}
+        <tr>
+        <th scope="row">{{ forloop.counter }}</th>
+        <td>{{ employee.first_name }} {{ employee.last_name }}</td>
+        <td>{{ employee.designation }}</td>
+        <td>{{ employee.phone_number }}</td>
+        <td><a type="button" class="btn btn-light" href="{% url 'employee_detail' employee.id %}">Info</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+</div>    
+{% endblock %}
